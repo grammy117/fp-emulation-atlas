@@ -178,10 +178,14 @@ Gates:
 | G4 bundle loader + framework accumulation reproduces atlas-torchao's own PPL/logits on identical `mxq` windows | after export |
 | G5 exact IPT ≡ atlas `accum_torch` IPT bit for bit on captured TinyLlama operands | after export |
 | G6 atlas `reference_hw --mxu ipt` vs our exact path, small subset | after export |
+| G7 would-be `pop480` at `v_proj` and PV equals `clamp480` at the consumer's vpack (PV's v operand, o_proj's input); exact because the restore is an exponent add | after export |
+| G8 A2 with a 448-clamping pop ≡ P0 bit for bit (pop and vpack differ only at 0x7F) | after export |
 
 Counters (`sa_counters.py`), per matmul kind and in total, written to every result JSON:
 - **SA work:** matmul calls, MACs, 32×32 output tiles, 32×32×32 K-passes (utilization is
-  MACs / (passes·32³)), and per token.
+  MACs / (passes·32³)), and per token. qk/pv count the full T×T score matrix (no causal tile
+  skipping). For scale: the 22 decoder layers do about 968M linear MACs per token, and lm_head
+  (if on the SA) about 65.5M.
 - **vpack:**
   - `flushed`: nonzero to 0 where OCP would keep a subnormal. This is the subnormal count.
   - `underflow`: nonzero to 0 that OCP would also round to 0.
@@ -204,9 +208,17 @@ window-bootstrap CIs, all counters):
 | G4–G6 | harness ≡ atlas | ~1 h |
 | **P0** compiled path: bundle exponents, vpack → IPT → `vmatpop.bf16` → restore | the real chip numerics | ~0.75 h |
 | A1 = P0 with OCP subnormals kept at vpack and in the MXU (fast path only) | cost of subnormal handling (P0 − A1) | ~0.75 h |
-| A2 (optional, hypothetical) = P0 + forced `vmatpop.fp8` at the two direct sites, RTL (0x7F read as 480) vs 448-clamp | cost of the 480 code if the compiler did pop FP8 there | ~0.75 h |
+| A2 (optional, hypothetical) = P0 + forced `vmatpop.fp8` at the two direct sites, RTL pop, consumer MXU reads 0x7F as 480 (comparator is P0, by G8) | cost of the 480 code if the compiler did pop FP8 there | ~0.75 h |
 | A3 (optional) = `--lm-head fp8` export, lm_head on the SA | lm_head exposure | ~0.75 h |
 | exact-IPT P0 on 4 × 512 tokens vs fast | fast-path fidelity | ~0.75 h |
+
+Fast-path requirements, before A1 or A2 run (`npu_fp8_matmul(exact=False)` decodes with
+`e4m3_to_bf16`, which maps 0x7F to 0 and subnormals to 0):
+- **A2** needs a fast-path decode that maps 0x7F/0xFF to ±480, as E4M3Mul does. Without it, A2-fast
+  silently becomes the dropped pop-to-0 variant.
+- **A1** needs a decode that keeps subnormals. Its encoder must equal vpack bit for bit everywhere
+  except |x/2^s| < 2^-6. `ideal_e4m3` is not that encoder: it sends NaN to 0x7F, where vpack sends
+  it to 0. Only then does P0 − A1 isolate subnormal handling.
 
 Open decisions. Nothing big runs until they are settled.
 - **Recipe:** the named `atlas_v1_awq_tile_static` (AWQ+GPTQ actorder, panel weights, static
