@@ -135,7 +135,7 @@ Readings:
   makes it harmless: 480 is closer to the true value than ideal's 448.
 - **Cost:** fast IPT is about 14.6 s per 2048-token window per NPU config, peak about 8 GB on GPU 0.
 
-## Phase 3: real Atlas quantization + GPU MXU emulation (plan v3, 2026-11-29; no bundle yet)
+## Phase 3: real Atlas quantization + GPU MXU emulation (plan v4, 2026-11-29; no bundle yet)
 Sources are read at the commits in `third_party/PINS`. **This supersedes phases 1–2.** Their scale
 policies were invented, and their 213 and 34.5 PPL numbers are retired.
 
@@ -143,45 +143,52 @@ policies were invented, and their 213 and 34.5 PPL numbers are retired.
 | item | decision | source |
 |---|---|---|
 | recipe | `atlas_v1_awq_tile_static`: AWQ + GPTQ actorder, one weight exponent per 32-channel panel, static calibrated Linear-input exponents, dynamic per-(batch, head) q/k/v, P fixed at −8 | atlas-torchao `algos/__init__.py` |
-| bundle | built by atlas-torchao's documented flow, no custom calibration: `eval.py --modes ref_conv --export-only --algo atlas_v1_awq_tile_static --export-dir`, then `exporter.fx_export`, then `verify_bundle.py` (25 checks); defaults except a smaller `--calib-n` | atlas-torchao `docs/algos/tile-aware.md` |
-| which matmuls run on the SA | the compiler decides. atlas-mlir puts every *quantized* site on MXU1 (`atlas.qlinear`, `atlas.qk_matmul`, `atlas.pv_matmul`). An unquantized BF16 linear "stays on the host … it adds no MXU work" | atlas-mlir `export_contract.py`, `docs/already-quantized-intake.md` |
-| → q, k, v, o, gate, up, down, Q·Kᵀ, P·V | emulated SA: vpack → IPT → BF16 readout → exact 2^(s_a+s_w) restore | |
-| → lm_head (default `--lm-head bf16`) | host, so plain GPU bf16. The host policy is exact products, fp32 accumulation and BF16 output, which is what bf16 `F.linear` does | atlas-mlir `source_bf16_linear.py` |
-| placement check | per-site status is read from the bundle itself and checked against atlas-mlir's export-contract rules, not from this table | |
+| bundle | atlas-torchao's documented flow, no custom calibration: `eval.py --modes ref_conv --export-only --algo atlas_v1_awq_tile_static --seqlen 2048 --calib-n 4` (calibration = 4 × 2048 WikiText-2 train, seed 1234), then `exporter.fx_export`, then `verify_bundle.py`. The export is a separate run because `eval.py --seqlen` also sets the calibration window length | atlas-torchao `docs/algos/tile-aware.md` |
+| eval windows | atlas `mxq` protocol at 128 tokens: 256 windows from atlas's own `mxq_select` (seed 0), about 32k tokens. Windows may be batched, but q/k/v scales stay per window | atlas-torchao `loaders/ppl_protocols.py` |
+| on the SA | every quantized site, on MXU1: q, k, v, o, gate, up, down, Q·Kᵀ, P·V | atlas-mlir `export_contract.py`, `docs/already-quantized-intake.md` |
+| on the host | lm_head (default `--lm-head bf16`): an unquantized BF16 linear "stays on the host … it adds no MXU work". It runs as plain GPU bf16 (exact products, fp32 accumulation, BF16 out) | atlas-mlir `source_bf16_linear.py` |
+| placement check | per-site status read from the bundle and checked against the export-contract rules | |
 
-### Error sources and counters (`sa_counters.py`, every run)
-The compiler pops BF16 everywhere. Only two TinyLlama outputs feed a matmul directly, `v_proj`→PV
-and PV→`o_proj`, and atlas-torchao's `rescale_plan` refuses `vmatpop.fp8` at both. atlas-mlir also
-refuses reserved (0x7F/0xFF) and subnormal codes at contraction inputs. That leaves:
-1. **Subnormal flush** in vpack, the encoder in front of every SA input.
-2. **The 480 code.** Three counters together say whether a value became 480 instead of the
-   expected max 448:
-   - `vpack.clamp480`: the 480 band at vpack correctly became 448. This is where the band really
-     occurs.
-   - `read480`: SA input codes 0x7F/0xFF, which E4M3Mul multiplies as ±480, and the BF16 output
-     elements and tiles computed from one. **This is "BF16 that came from an FP8 480".** It must be 0
-     on the compiled path.
-   - `pop480`: would-be 0x7F pops at `v_proj`→PV and PV→`o_proj`. Not on the compiled path. It must
-     equal `clamp480` at the consumer's vpack.
+### Where the BF16 → FP8 conversion happens, and what is counted
+- **Matmul output (accumulator → mreg):** `vmatpop.bf16` after every K32 step and at the end, then
+  an exact 2^(s_a+s_w) restore. No FP8 here.
+- **Every SA input activation (Linear inputs, q, k, v, P):** BF16 → FP8 by one of three routes.
+  - VPU PACK.
+  - By default when an accumulator is free, atlas-mlir's `--lower-atlas-pack-relayout`: PACK →
+    unit UNPACK → BF16 accumulator push → unit **`vmatpop.fp8`** → mreg. This is the broken
+    converter, on the compiled path.
+  - Opt-in `--guarded-pack`: clamp to ±448·2^s → `vmatpop.fp8` at −s.
+  - Both pop routes equal PACK bit for bit (`test_atlas_gate.py`: all BF16 × 255 scales). Without
+    its guard, the pop differs from PACK in exactly the 30 BF16 words per scale of the (464, 496)
+    band, matching atlas-mlir `docs/pack-scale-domain.md:29`.
+- **Weights:** converted offline by the atlas-torchao exporter with the same encoder. Counted once.
 
-Also reported: SA work (matmul calls, MACs, 32×32 output tiles, 32×32×32 passes, utilization, per
-token; Q·Kᵀ/P·V count full T×T), vpack `flushed` / `underflow` / `roundup` / `sat`, and restore
-range events.
-
-### Steps
-| # | step | compute |
+Counters per matmul and operand (`sa_counters.to_fp8`, `read480`), in every run:
+| counter | meaning | compiled path |
 |---|---|---|
-| 1 | atlas-torchao venv with its exact pins (torch 2.11.0, transformers 5.22.2, torchao 0.18.0) | ~10 min install |
-| 2 | build the bundle (export + FX graph + `verify_bundle`) on one GPU | ~15–30 min |
-| 3 | placement check from the bundle; weight counters once (flushed weights, 0x7F weight codes) | minutes |
-| 4 | bundle loader + compiled-path backend in this repo. Gates: harness ≡ atlas-torchao's own logits on identical windows; exact IPT ≡ atlas `accum_torch` IPT bit for bit; `pop480` ≡ consumer `clamp480`; `read480` = 0 | ~1 h, mostly code |
-| 5 | runs on fast IPT, WikiText-2 test, atlas `mxq` protocol: bf16 reference, atlas-torchao's own number, **P0 = compiled path** (main result), **A1 = P0 with subnormals kept** (P0 − A1 = cost of subnormal handling) | ~0.75 h per full-split run |
-| 6 | exact-IPT spot check of P0 on 2 × 512 tokens | ~0.3 h |
+| `flushed` (subnormal → 0) | nonzero value that OCP E4M3 would keep as a subnormal; PACK and the pop both give 0 | nonzero, the real error |
+| `raw_480` (max → 480) | value the broken pop would turn into 0x7F without the compiler's guard; equals `clamp480` | nonzero on large matmuls |
+| `route_480` | 0x7F out of the emulated compiled route | 0 |
+| `read480` | 0x7F/0xFF entering the SA, which E4M3Mul multiplies as ±480, and the BF16 outputs and tiles computed from one | 0 in P0, nonzero in A2 |
+| also | `underflow`, `roundup`, `sat`, restore range; SA work (calls, MACs, 32×32 tiles, 32×32×32 passes, utilization, per token; Q·Kᵀ/P·V full T×T) | |
 
-Before A1 runs, the fast path needs a decode that keeps subnormals. `npu_fp8_matmul(exact=False)`
-decodes them to 0, and 0x7F to 0. A1's encoder must equal vpack bit for bit outside |x/2^s| < 2^-6.
-`ideal_e4m3` is not that encoder, because it sends NaN to 0x7F. Runs use one GPU, chosen by free
-memory at launch, with CPU threads capped at 8.
+### Runs (fast IPT; PPL, KL(bf16‖x), top-1 with window-bootstrap CIs; all counters)
+| run | what it measures |
+|---|---|
+| bf16 | reference |
+| atlas-torchao `ref_conv` on the same windows | atlas's own number; gate for our harness |
+| **P0** | compiled path: bundle exponents, PACK (relayout-route emulated), IPT, BF16 readout, restore. Main result |
+| **A1** | P0 with subnormals kept: P0 − A1 = cost of subnormal handling |
+| **A2** | P0 with the guard removed: the broken pop converts every operand directly, and 0x7F reaches the MXU as 480. A2 − P0 = cost of the 480 code |
+| exact | P0 and A2 with the bit-exact IPT on 8 × 128 tokens vs fast |
+
+Before A1 or A2 run, the fast path needs its own decodes. `npu_fp8_matmul(exact=False)` decodes 0x7F
+and subnormals to 0: A2 needs 0x7F → ±480, and A1 needs subnormals kept. A1's encoder must equal
+PACK bit for bit outside |x/2^s| < 2^-6.
+
+Budget: venv ~10 min, export ~10–20 min on one GPU, harness + gates ~1 h (mostly code), each run
+~5–10 min, exact check ~15 min. About 2 h of compute. One GPU, chosen by free memory at launch;
+CPU threads capped at 8.
 
 ## Run
 ```bash

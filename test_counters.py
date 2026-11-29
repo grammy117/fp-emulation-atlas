@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "third_party" / "atlas-torchao" / "src"))
 
 import reference.ref_numerics as rn                      # noqa: E402  (atlas-torchao, unmodified)
 from npu_fp8_emu import bf16_to_e4m3                     # noqa: E402
-from sa_counters import pop480, read480, restore_events, sa_work, vpack_events  # noqa: E402
+from sa_counters import pop480, read480, restore_events, sa_work, to_fp8, vpack_events  # noqa: E402
 
 torch.set_num_threads(4)
 fails = []
@@ -48,6 +48,13 @@ for s in (-20, -8, 0, 5):
     check(int((c == 0x7E).sum()) == legit + ev["clamp480"] + ev["sat"], f"s={s}: 0x7E codes partition")
     check(ev["roundup"] == int((fin_nz & (y < 2.0 ** -6) & (c == 0x08)).sum()), f"s={s}: roundup to min normal")
     print(f"      s={s}: {ev}")
+
+# to_fp8: compiled route equals PACK, never emits 0x7F; raw broken pop's 480 count equals clamp480
+for s in (-20, -8, 0, 5):
+    c2, ev2 = to_fp8(x, s)
+    check(torch.equal(c2, rn.e4m3_vpack(x, s)), f"s={s}: to_fp8 codes == atlas e4m3_vpack")
+    check(ev2["route_480"] == 0 and ev2["route_mismatch"] == 0, f"s={s}: pack-relayout route: no 0x7F, == PACK")
+    check(ev2["raw_480"] == ev2["clamp480"] == 30, f"s={s}: unguarded pop 480 count == clamp480 == 30")
 
 # pop480: 470 pops as 0x7F at p=0, 460 does not; 940 at p=-1 does; tiles counted on a 33x33 output (4 tiles)
 acc = torch.zeros(33, 33, dtype=torch.bfloat16)

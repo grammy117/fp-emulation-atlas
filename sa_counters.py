@@ -37,7 +37,7 @@ import math
 
 import torch
 
-from npu_fp8_emu import bf16_to_e4m3
+from npu_fp8_emu import bf16_to_e4m3, e4m3_to_bf16
 
 TILE = 32
 VPACK_FIELDS = ("nonzero", "flushed", "underflow", "roundup", "clamp480", "sat")
@@ -72,6 +72,32 @@ def vpack_events(x: torch.Tensor, s, codes: torch.Tensor) -> dict:
         clamp480=int((fin & (ax > sc * 464.0) & (ax < sc * 496.0)).sum()),
         sat=int(((ax >= sc * 496.0) & ~torch.isnan(ax)).sum()),
     )
+
+
+@torch.no_grad()
+def to_fp8(x: torch.Tensor, s):
+    """The BF16 -> FP8 operand conversion as the compiler runs it, with the broken-pop counters.
+
+    Returns (codes, events). codes = PACK(x, s) (== atlas e4m3_vpack, gate G2), which is what every compiled
+    route produces. atlas-mlir's default pack-relayout route reaches those codes through the MXU:
+    PACK -> unit UNPACK -> BF16 accumulator push -> unit `vmatpop.fp8` (docs/pack-relayout-loop.md); its
+    guarded route clamps to +-448*2^s and pops at -s. Both equal PACK (test_atlas_gate.py). events adds to
+    vpack_events:
+      route_480       0x7F/0xFF codes out of the emulated pack-relayout pop (as compiled; expected 0)
+      route_mismatch  route codes != PACK codes (expected 0)
+      raw_480         0x7F/0xFF if the broken pop converted x directly at -s with no guard: the values that
+                      would go from the E4M3 max (448) to 480. Equals clamp480.
+    The pop flushes |x/2^s| < 2^-6 exactly as PACK does, so subnormal -> 0 is `flushed` for either route.
+    """
+    s_t = torch.as_tensor(s, device=x.device).to(torch.int32)
+    codes = bf16_to_e4m3(x, 127 + s_t, mxu=False)
+    route = bf16_to_e4m3(e4m3_to_bf16(codes, 127), 127, mxu=True)
+    raw = bf16_to_e4m3(x, 127 - s_t, mxu=True)
+    ev = vpack_events(x, s, codes)
+    ev.update(route_480=int(((route.to(torch.int32) & 0x7F) == 0x7F).sum()),
+              route_mismatch=int((route != codes).sum()),
+              raw_480=int(((raw.to(torch.int32) & 0x7F) == 0x7F).sum()))
+    return codes, ev
 
 
 @torch.no_grad()
