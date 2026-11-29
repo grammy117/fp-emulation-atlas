@@ -1,0 +1,47 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2326.75it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+model TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T | wikitext-2 test: 341469 tokens, using 2 x 128 | GPU free 7.9 GB
+  win 1/2 bf16                   0.2s  nll 2.2182  ppl(so far) 9.191
+  win 1/2 npu-bf16out-fast       1.6s  nll 2.2360  ppl(so far) 9.356
+  win 1/2 npu-ideal-fast         1.1s  nll 2.2615  ppl(so far) 9.598
+  win 1/2 npu-rtl-fast           1.1s  nll 3.3230  ppl(so far) 27.744
+  win 1/2 npu-rtl-nanprop-fast     1.1s  nll 3.3230  ppl(so far) 27.744
+  win 2/2 bf16                   0.0s  nll 2.6117  ppl(so far) 11.189
+  win 2/2 npu-bf16out-fast       0.9s  nll 2.6410  ppl(so far) 11.456
+  win 2/2 npu-ideal-fast         1.1s  nll 2.6302  ppl(so far) 11.540
+  win 2/2 npu-rtl-fast           1.2s  nll 4.3465  ppl(so far) 46.282
+  win 2/2 npu-rtl-nanprop-fast     1.1s  nll 4.3465  ppl(so far) 46.282
+
+config                    ppl     dPPL  KL(bf16||x)    top1 nanTok   s/win |       pops     nan      ftz    sat other
+bf16                   11.189   +0.000      0.00000  1.0000      0     0.1 |          0       0        0      0     0
+npu-bf16out-fast       11.456   +0.267      0.02010  0.9252      0     1.3 |          0       0        0      0     0
+npu-ideal-fast         11.540   +0.351      0.06053  0.8386      0     1.1 |  143720448       0 19804102      0     0
+npu-rtl-fast           46.282  +35.093      1.46352  0.4331      0     1.2 |  143720448       0 19320982      0     0
+npu-rtl-nanprop-fast     46.282  +35.093      1.46352  0.4331      0     1.1 |  143720448       0 19320982      0     0
+scales: in=safe w=safe pop=unit/tile k_tile=32 | pop stats count RTL-vs-ideal on the same accumulators, in each config's own run
+
+npu-rtl-fast pop events by matmul kind (summed over layers):
+  q        pops   11534336  nan      0 (0.000%)  ftz  257735  sat     0  other 0
+  k        pops    1441792  nan      0 (0.000%)  ftz   14407  sat     0  other 0
+  v        pops    1441792  nan      0 (0.000%)  ftz  194476  sat     0  other 0
+  qk       pops   23068672  nan      0 (0.000%)  ftz   10587  sat     0  other 0
+  pv       pops   11534336  nan      0 (0.000%)  ftz 4852083  sat     0  other 0
+  o        pops   11534336  nan      0 (0.000%)  ftz 5288873  sat     0  other 0
+  gate     pops   31719424  nan      0 (0.000%)  ftz 1872686  sat     0  other 0
+  up       pops   31719424  nan      0 (0.000%)  ftz 2501717  sat     0  other 0
+  down     pops   11534336  nan      0 (0.000%)  ftz 4309676  sat     0  other 0
+  lm_head  pops    8192000  nan      0 (0.000%)  ftz   18742  sat     0  other 0
+
+npu-rtl-nanprop-fast pop events by matmul kind (summed over layers):
+  q        pops   11534336  nan      0 (0.000%)  ftz  257735  sat     0  other 0
+  k        pops    1441792  nan      0 (0.000%)  ftz   14407  sat     0  other 0
+  v        pops    1441792  nan      0 (0.000%)  ftz  194476  sat     0  other 0
+  qk       pops   23068672  nan      0 (0.000%)  ftz   10587  sat     0  other 0
+  pv       pops   11534336  nan      0 (0.000%)  ftz 4852083  sat     0  other 0
+  o        pops   11534336  nan      0 (0.000%)  ftz 5288873  sat     0  other 0
+  gate     pops   31719424  nan      0 (0.000%)  ftz 1872686  sat     0  other 0
+  up       pops   31719424  nan      0 (0.000%)  ftz 2501717  sat     0  other 0
+  down     pops   11534336  nan      0 (0.000%)  ftz 4309676  sat     0  other 0
+  lm_head  pops    8192000  nan      0 (0.000%)  ftz   18742  sat     0  other 0
+
+wrote results/mvp_s128_w2_unit-tile_fast.json

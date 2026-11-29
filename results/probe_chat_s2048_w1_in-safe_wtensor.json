@@ -1,0 +1,3946 @@
+{
+ "args": {
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "seq_len": 2048,
+  "n_windows": 1,
+  "start_window": 0,
+  "split": "test",
+  "configs": "bf16,npu-bf16out-fast,npu-ideal-fast,npu-rtl-fast",
+  "in_policy": "safe",
+  "w_policy": "safe-tensor",
+  "pop_policy": "unit",
+  "pop_group": "tensor",
+  "k_tile": 32,
+  "hf_check": false,
+  "out": "results/probe_chat_s2048_w1_in-safe_wtensor.json"
+ },
+ "n_windows": 1,
+ "hf_check": null,
+ "final": true,
+ "wall_s": 40.461336612701416,
+ "peak_mem_gb": 7.98045015335083,
+ "configs": {
+  "bf16": {
+   "ppl": 5.542963199117611,
+   "mean_kl": 0.0,
+   "top1_agree": 1.0,
+   "nan_tokens": 0,
+   "ntok": 2047,
+   "secs_per_window": 0.36693644523620605,
+   "backend": {
+    "name": "bf16"
+   },
+   "pop_stats_total": {
+    "n": 0,
+    "band": 0,
+    "ftz": 0,
+    "sign0": 0,
+    "sat": 0,
+    "other": 0,
+    "acc_ovf": 0
+   },
+   "pop_stats_by_kind": {},
+   "pop_stats_by_matmul": {},
+   "per_window": [
+    {
+     "nll": 3505.547336373436,
+     "ntok": 2047,
+     "nan_tok": 0,
+     "secs": 0.36693644523620605,
+     "kl": 0.0,
+     "top1": 2047
+    }
+   ]
+  },
+  "npu-bf16out-fast": {
+   "ppl": 5.688016082471776,
+   "mean_kl": 0.02075493599267943,
+   "top1_agree": 0.9394235466536395,
+   "nan_tokens": 0,
+   "ntok": 2047,
+   "secs_per_window": 10.630880355834961,
+   "backend": {
+    "name": "npu-bf16out-fast",
+    "out": "bf16",
+    "decode": "ocp",
+    "exact_ipt": false,
+    "k_tile": 32,
+    "in_policy": "safe",
+    "w_policy": "safe-tensor",
+    "pop_policy": "unit",
+    "pop_group": "tensor",
+    "only_kinds": null
+   },
+   "pop_stats_total": {
+    "n": 0,
+    "band": 0,
+    "ftz": 0,
+    "sign0": 0,
+    "sat": 0,
+    "other": 0,
+    "acc_ovf": 0
+   },
+   "pop_stats_by_kind": {},
+   "pop_stats_by_matmul": {},
+   "per_window": [
+    {
+     "nll": 3558.426031308423,
+     "ntok": 2047,
+     "nan_tok": 0,
+     "secs": 10.630880355834961,
+     "kl": 42.485353977014796,
+     "top1": 1923
+    }
+   ]
+  },
+  "npu-ideal-fast": {
+   "ppl": 5.826421766540704,
+   "mean_kl": 0.05521902825189037,
+   "top1_agree": 0.8676111382510991,
+   "nan_tokens": 0,
+   "ntok": 2047,
+   "secs_per_window": 14.586841583251953,
+   "backend": {
+    "name": "npu-ideal-fast",
+    "out": "ideal",
+    "decode": "ocp",
+    "exact_ipt": false,
+    "k_tile": 32,
+    "in_policy": "safe",
+    "w_policy": "safe-tensor",
+    "pop_policy": "unit",
+    "pop_group": "tensor",
+    "only_kinds": null
+   },
+   "pop_stats_total": {
+    "n": 3918004224,
+    "band": 29,
+    "ftz": 149552655,
+    "sign0": 10660951,
+    "sat": 27,
+    "other": 0,
+    "acc_ovf": 0
+   },
+   "pop_stats_by_kind": {
+    "q": {
+     "n": 92274688,
+     "band": 0,
+     "ftz": 2057660,
+     "sign0": 70153,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "k": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 86041,
+     "sign0": 3175,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "v": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1416194,
+     "sign0": 91556,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "qk": {
+     "n": 2952790016,
+     "band": 29,
+     "ftz": 1490834,
+     "sign0": 52138,
+     "sat": 27,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "pv": {
+     "n": 92274688,
+     "band": 0,
+     "ftz": 42694775,
+     "sign0": 4781631,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "o": {
+     "n": 92274688,
+     "band": 0,
+     "ftz": 40875444,
+     "sign0": 2850552,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "gate": {
+     "n": 253755392,
+     "band": 0,
+     "ftz": 12460126,
+     "sign0": 434710,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "up": {
+     "n": 253755392,
+     "band": 0,
+     "ftz": 17522479,
+     "sign0": 609981,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "down": {
+     "n": 92274688,
+     "band": 0,
+     "ftz": 30832356,
+     "sign0": 1763151,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "lm_head": {
+     "n": 65536000,
+     "band": 0,
+     "ftz": 116746,
+     "sign0": 3904,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    }
+   },
+   "pop_stats_by_matmul": {
+    "L0.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 257893,
+     "sign0": 8007,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 10358,
+     "sign0": 522,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 373114,
+     "sign0": 50830,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 976568,
+     "sign0": 34231,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1513451,
+     "sign0": 1367071,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2724893,
+     "sign0": 715138,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 2072526,
+     "sign0": 73836,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 2599239,
+     "sign0": 92232,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3129975,
+     "sign0": 496953,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 99984,
+     "sign0": 3536,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 1807,
+     "sign0": 63,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 273341,
+     "sign0": 12950,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 65328,
+     "sign0": 2124,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2993980,
+     "sign0": 491543,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3442289,
+     "sign0": 312989,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1442810,
+     "sign0": 50238,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1731522,
+     "sign0": 60414,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3374027,
+     "sign0": 267985,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 92805,
+     "sign0": 3173,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3089,
+     "sign0": 101,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 170144,
+     "sign0": 6341,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 55896,
+     "sign0": 1955,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3175456,
+     "sign0": 328954,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3407366,
+     "sign0": 292525,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1191481,
+     "sign0": 41313,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1330128,
+     "sign0": 46445,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3256418,
+     "sign0": 195053,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 78442,
+     "sign0": 2757,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3523,
+     "sign0": 129,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 55139,
+     "sign0": 1888,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 28065,
+     "sign0": 965,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2898216,
+     "sign0": 452971,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3358549,
+     "sign0": 303833,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 926144,
+     "sign0": 31969,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1136955,
+     "sign0": 39381,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2874425,
+     "sign0": 129888,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 74896,
+     "sign0": 2562,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3278,
+     "sign0": 136,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 44667,
+     "sign0": 1603,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 24224,
+     "sign0": 844,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2912195,
+     "sign0": 401550,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3277283,
+     "sign0": 217679,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 792910,
+     "sign0": 27741,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1003850,
+     "sign0": 34907,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2526909,
+     "sign0": 103179,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 75940,
+     "sign0": 2584,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3950,
+     "sign0": 130,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 42752,
+     "sign0": 1639,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 24722,
+     "sign0": 897,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2984739,
+     "sign0": 309755,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3289696,
+     "sign0": 194131,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 687004,
+     "sign0": 23849,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 922922,
+     "sign0": 32205,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2180990,
+     "sign0": 85011,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 83658,
+     "sign0": 2923,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3650,
+     "sign0": 131,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 44668,
+     "sign0": 1575,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 19731,
+     "sign0": 735,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2603145,
+     "sign0": 179101,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2640213,
+     "sign0": 112292,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 576839,
+     "sign0": 20289,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 871488,
+     "sign0": 30354,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1901796,
+     "sign0": 71493,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 94401,
+     "sign0": 3302,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 4063,
+     "sign0": 148,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 38878,
+     "sign0": 1399,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 33032,
+     "sign0": 1151,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2267681,
+     "sign0": 127557,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2231731,
+     "sign0": 88521,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 465891,
+     "sign0": 16130,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 826574,
+     "sign0": 28519,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1594746,
+     "sign0": 58585,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 90356,
+     "sign0": 3119,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 4391,
+     "sign0": 142,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 35409,
+     "sign0": 1294,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.qk": {
+     "n": 134217728,
+     "band": 29,
+     "ftz": 15464,
+     "sign0": 519,
+     "sat": 27,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2551018,
+     "sign0": 203299,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2233872,
+     "sign0": 92401,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 478707,
+     "sign0": 16523,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 770588,
+     "sign0": 26745,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1436163,
+     "sign0": 51950,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 76578,
+     "sign0": 2668,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3434,
+     "sign0": 124,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 37546,
+     "sign0": 1346,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 20049,
+     "sign0": 701,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2097385,
+     "sign0": 133556,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1864357,
+     "sign0": 70936,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 382433,
+     "sign0": 13293,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 725130,
+     "sign0": 24715,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1256488,
+     "sign0": 45182,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 77269,
+     "sign0": 2679,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3497,
+     "sign0": 132,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 36518,
+     "sign0": 1328,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 20837,
+     "sign0": 760,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2125769,
+     "sign0": 124224,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1877256,
+     "sign0": 71305,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 403576,
+     "sign0": 13849,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 684432,
+     "sign0": 23809,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1203745,
+     "sign0": 43634,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 90565,
+     "sign0": 3144,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3445,
+     "sign0": 127,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 30183,
+     "sign0": 1094,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 12723,
+     "sign0": 404,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1802794,
+     "sign0": 89438,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1555712,
+     "sign0": 57491,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 369249,
+     "sign0": 12902,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 649021,
+     "sign0": 22659,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1092616,
+     "sign0": 39022,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 83860,
+     "sign0": 2777,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3722,
+     "sign0": 124,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 32456,
+     "sign0": 1187,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 25638,
+     "sign0": 939,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1396480,
+     "sign0": 58516,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1399789,
+     "sign0": 51509,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 306794,
+     "sign0": 10566,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 617452,
+     "sign0": 21472,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 923777,
+     "sign0": 32904,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 81044,
+     "sign0": 2777,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3616,
+     "sign0": 149,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 30590,
+     "sign0": 1102,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 21841,
+     "sign0": 774,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1192748,
+     "sign0": 46796,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1137776,
+     "sign0": 41065,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 299826,
+     "sign0": 10421,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 569090,
+     "sign0": 19582,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 800367,
+     "sign0": 28122,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 84870,
+     "sign0": 2877,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3550,
+     "sign0": 117,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 28514,
+     "sign0": 988,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 15480,
+     "sign0": 515,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1155585,
+     "sign0": 48292,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 964030,
+     "sign0": 33851,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 296074,
+     "sign0": 10270,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 545368,
+     "sign0": 18963,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 725121,
+     "sign0": 25539,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 93914,
+     "sign0": 3304,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3841,
+     "sign0": 147,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 25744,
+     "sign0": 891,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 18131,
+     "sign0": 640,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1497091,
+     "sign0": 90358,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 926769,
+     "sign0": 32710,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 303787,
+     "sign0": 10569,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 495907,
+     "sign0": 17157,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 598598,
+     "sign0": 20783,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 83172,
+     "sign0": 2778,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3855,
+     "sign0": 133,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 26186,
+     "sign0": 918,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 16930,
+     "sign0": 613,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1324406,
+     "sign0": 60899,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 929485,
+     "sign0": 33098,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 243357,
+     "sign0": 8363,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 432181,
+     "sign0": 14856,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 476425,
+     "sign0": 16382,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 93767,
+     "sign0": 3173,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3837,
+     "sign0": 121,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 22235,
+     "sign0": 790,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 19853,
+     "sign0": 703,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1494184,
+     "sign0": 70030,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1050636,
+     "sign0": 37996,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 260876,
+     "sign0": 9289,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 401955,
+     "sign0": 13917,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 453337,
+     "sign0": 15892,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 92867,
+     "sign0": 3213,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3612,
+     "sign0": 129,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 19083,
+     "sign0": 695,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 16158,
+     "sign0": 527,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1398237,
+     "sign0": 66501,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 757068,
+     "sign0": 27216,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 248690,
+     "sign0": 8685,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 362921,
+     "sign0": 12410,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 350667,
+     "sign0": 12248,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 91592,
+     "sign0": 3260,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3857,
+     "sign0": 126,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 17692,
+     "sign0": 654,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 18750,
+     "sign0": 655,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1387492,
+     "sign0": 57148,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 761460,
+     "sign0": 27198,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 246756,
+     "sign0": 8428,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 327103,
+     "sign0": 11453,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 291385,
+     "sign0": 10132,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 82609,
+     "sign0": 2884,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3800,
+     "sign0": 104,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 16935,
+     "sign0": 591,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 19016,
+     "sign0": 701,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1239804,
+     "sign0": 49729,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 697492,
+     "sign0": 24589,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 243756,
+     "sign0": 8451,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 292594,
+     "sign0": 9872,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 233428,
+     "sign0": 7989,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 77178,
+     "sign0": 2656,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3866,
+     "sign0": 140,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 14400,
+     "sign0": 453,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 22398,
+     "sign0": 785,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 682919,
+     "sign0": 24343,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 347722,
+     "sign0": 12079,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 220640,
+     "sign0": 7736,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 226059,
+     "sign0": 7914,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 150953,
+     "sign0": 5225,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "lm_head": {
+     "n": 65536000,
+     "band": 0,
+     "ftz": 116746,
+     "sign0": 3904,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    }
+   },
+   "per_window": [
+    {
+     "nll": 3607.6390428625873,
+     "ntok": 2047,
+     "nan_tok": 0,
+     "secs": 14.586841583251953,
+     "kl": 113.0333508316196,
+     "top1": 1776
+    }
+   ]
+  },
+  "npu-rtl-fast": {
+   "ppl": 32.670025151621644,
+   "mean_kl": 1.916198601337649,
+   "top1_agree": 0.4704445530043967,
+   "nan_tokens": 0,
+   "ntok": 2047,
+   "secs_per_window": 14.829505681991577,
+   "backend": {
+    "name": "npu-rtl-fast",
+    "out": "rtl",
+    "decode": "read480",
+    "exact_ipt": false,
+    "k_tile": 32,
+    "in_policy": "safe",
+    "w_policy": "safe-tensor",
+    "pop_policy": "unit",
+    "pop_group": "tensor",
+    "only_kinds": null
+   },
+   "pop_stats_total": {
+    "n": 3918004224,
+    "band": 0,
+    "ftz": 152737985,
+    "sign0": 11366190,
+    "sat": 0,
+    "other": 0,
+    "acc_ovf": 0
+   },
+   "pop_stats_by_kind": {
+    "q": {
+     "n": 92274688,
+     "band": 0,
+     "ftz": 2100412,
+     "sign0": 71860,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "k": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 87081,
+     "sign0": 3217,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "v": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1510111,
+     "sign0": 94001,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "qk": {
+     "n": 2952790016,
+     "band": 0,
+     "ftz": 1524516,
+     "sign0": 53343,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "pv": {
+     "n": 92274688,
+     "band": 0,
+     "ftz": 38119815,
+     "sign0": 4227875,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "o": {
+     "n": 92274688,
+     "band": 0,
+     "ftz": 39714450,
+     "sign0": 3439388,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "gate": {
+     "n": 253755392,
+     "band": 0,
+     "ftz": 14884009,
+     "sign0": 520671,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "up": {
+     "n": 253755392,
+     "band": 0,
+     "ftz": 20179095,
+     "sign0": 705584,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "down": {
+     "n": 92274688,
+     "band": 0,
+     "ftz": 34471776,
+     "sign0": 2245212,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "lm_head": {
+     "n": 65536000,
+     "band": 0,
+     "ftz": 146720,
+     "sign0": 5039,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    }
+   },
+   "pop_stats_by_matmul": {
+    "L0.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 257893,
+     "sign0": 8007,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 10358,
+     "sign0": 522,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 373114,
+     "sign0": 50830,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 983154,
+     "sign0": 34301,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 644874,
+     "sign0": 498573,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2185790,
+     "sign0": 988846,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 2226769,
+     "sign0": 79131,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 2579415,
+     "sign0": 91900,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L0.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3254709,
+     "sign0": 411489,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 96461,
+     "sign0": 3387,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 2013,
+     "sign0": 52,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 272582,
+     "sign0": 12163,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 70515,
+     "sign0": 2427,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2750435,
+     "sign0": 581861,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3317746,
+     "sign0": 401050,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1850636,
+     "sign0": 64838,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 2052870,
+     "sign0": 72649,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L1.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3288959,
+     "sign0": 426373,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 92095,
+     "sign0": 3184,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 2926,
+     "sign0": 98,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 186831,
+     "sign0": 7109,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 53902,
+     "sign0": 1890,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3263098,
+     "sign0": 274797,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3304654,
+     "sign0": 411430,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1587831,
+     "sign0": 55927,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1720400,
+     "sign0": 60456,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L2.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3348730,
+     "sign0": 363483,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 89669,
+     "sign0": 3106,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 4248,
+     "sign0": 130,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 75479,
+     "sign0": 2601,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 41094,
+     "sign0": 1472,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2554369,
+     "sign0": 184617,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3319420,
+     "sign0": 243553,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1175658,
+     "sign0": 40803,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1410996,
+     "sign0": 49297,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L3.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3381973,
+     "sign0": 201642,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 76538,
+     "sign0": 2649,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3876,
+     "sign0": 146,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 54786,
+     "sign0": 2007,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 31388,
+     "sign0": 1107,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2557960,
+     "sign0": 453345,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3351936,
+     "sign0": 266360,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 963689,
+     "sign0": 33423,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1219236,
+     "sign0": 42442,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L4.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3192395,
+     "sign0": 167210,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 73350,
+     "sign0": 2606,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 4410,
+     "sign0": 161,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 52840,
+     "sign0": 1901,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 22294,
+     "sign0": 771,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2756337,
+     "sign0": 539085,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 3435611,
+     "sign0": 330945,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 845177,
+     "sign0": 29306,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 1088918,
+     "sign0": 37788,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L5.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2830719,
+     "sign0": 126171,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 78904,
+     "sign0": 2708,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3759,
+     "sign0": 142,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 52939,
+     "sign0": 1913,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 19394,
+     "sign0": 666,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2574238,
+     "sign0": 298121,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2859844,
+     "sign0": 129519,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 751315,
+     "sign0": 26121,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 941612,
+     "sign0": 32554,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L6.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2216690,
+     "sign0": 87902,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 90894,
+     "sign0": 3259,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 4014,
+     "sign0": 148,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 36154,
+     "sign0": 1270,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 40036,
+     "sign0": 1378,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1546906,
+     "sign0": 95264,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1569201,
+     "sign0": 58771,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 411068,
+     "sign0": 14582,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 883569,
+     "sign0": 30753,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L7.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1209924,
+     "sign0": 43734,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 84161,
+     "sign0": 2924,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 4261,
+     "sign0": 171,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 32880,
+     "sign0": 1093,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 13690,
+     "sign0": 479,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2147286,
+     "sign0": 204399,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1927428,
+     "sign0": 73926,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 419998,
+     "sign0": 14410,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 780543,
+     "sign0": 27166,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L8.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1293399,
+     "sign0": 46334,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 76538,
+     "sign0": 2667,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3491,
+     "sign0": 121,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 42272,
+     "sign0": 1527,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 17196,
+     "sign0": 596,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2247822,
+     "sign0": 225087,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2345953,
+     "sign0": 93161,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 430578,
+     "sign0": 15008,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 749014,
+     "sign0": 26171,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L9.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1327479,
+     "sign0": 47752,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 78881,
+     "sign0": 2724,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3481,
+     "sign0": 123,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 40337,
+     "sign0": 1392,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 18006,
+     "sign0": 638,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2310819,
+     "sign0": 242700,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 2249116,
+     "sign0": 89097,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 461582,
+     "sign0": 16049,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 754041,
+     "sign0": 26341,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L10.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1366651,
+     "sign0": 49665,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 83924,
+     "sign0": 2923,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3336,
+     "sign0": 107,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 32473,
+     "sign0": 1145,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 13165,
+     "sign0": 420,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1767283,
+     "sign0": 102906,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1572319,
+     "sign0": 57615,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 450853,
+     "sign0": 15764,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 720810,
+     "sign0": 25117,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L11.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1293997,
+     "sign0": 46332,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 81597,
+     "sign0": 2799,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3467,
+     "sign0": 113,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 35842,
+     "sign0": 1249,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 22071,
+     "sign0": 848,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1672154,
+     "sign0": 80120,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1616681,
+     "sign0": 59428,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 396916,
+     "sign0": 13821,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 700135,
+     "sign0": 24349,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L12.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1113434,
+     "sign0": 39471,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 80113,
+     "sign0": 2777,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3640,
+     "sign0": 139,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 32620,
+     "sign0": 1201,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 22823,
+     "sign0": 790,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1146562,
+     "sign0": 43950,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1220793,
+     "sign0": 43901,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 365888,
+     "sign0": 12889,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 675985,
+     "sign0": 23453,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L13.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 992128,
+     "sign0": 34913,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 89289,
+     "sign0": 3012,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3508,
+     "sign0": 130,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 31538,
+     "sign0": 1147,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 13043,
+     "sign0": 463,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1274945,
+     "sign0": 59891,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 981634,
+     "sign0": 34984,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 339364,
+     "sign0": 12011,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 667702,
+     "sign0": 23319,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L14.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 914865,
+     "sign0": 32358,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 102043,
+     "sign0": 3566,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3704,
+     "sign0": 138,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 26951,
+     "sign0": 930,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 18128,
+     "sign0": 614,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1201014,
+     "sign0": 73138,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 820502,
+     "sign0": 28972,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 357644,
+     "sign0": 12350,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 597250,
+     "sign0": 20789,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L15.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 679450,
+     "sign0": 23812,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 86571,
+     "sign0": 3000,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3599,
+     "sign0": 133,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 31576,
+     "sign0": 1059,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 17362,
+     "sign0": 636,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1205825,
+     "sign0": 58747,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 803795,
+     "sign0": 28095,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 278873,
+     "sign0": 9845,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 525322,
+     "sign0": 18372,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L16.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 588750,
+     "sign0": 20452,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 101991,
+     "sign0": 3467,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3576,
+     "sign0": 124,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 22513,
+     "sign0": 777,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 22128,
+     "sign0": 799,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1063992,
+     "sign0": 46358,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 755466,
+     "sign0": 26683,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 310512,
+     "sign0": 10837,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 518098,
+     "sign0": 17988,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L17.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 634860,
+     "sign0": 22324,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 98271,
+     "sign0": 3444,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3434,
+     "sign0": 116,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 20734,
+     "sign0": 730,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 20012,
+     "sign0": 724,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1132944,
+     "sign0": 64650,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 559209,
+     "sign0": 19670,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 319389,
+     "sign0": 11149,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 477994,
+     "sign0": 16531,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L18.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 499115,
+     "sign0": 17498,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 102929,
+     "sign0": 3554,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3675,
+     "sign0": 140,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 19912,
+     "sign0": 729,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 20794,
+     "sign0": 724,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 1017103,
+     "sign0": 49106,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 643251,
+     "sign0": 22682,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 333990,
+     "sign0": 11548,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 441563,
+     "sign0": 15217,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L19.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 494904,
+     "sign0": 17166,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 94986,
+     "sign0": 3240,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 4364,
+     "sign0": 141,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 21507,
+     "sign0": 735,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 21498,
+     "sign0": 790,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 833343,
+     "sign0": 34350,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 583547,
+     "sign0": 20480,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 330938,
+     "sign0": 11353,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 394698,
+     "sign0": 13437,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L20.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 373451,
+     "sign0": 13154,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.q": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 83314,
+     "sign0": 2857,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.k": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 3941,
+     "sign0": 122,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.v": {
+     "n": 524288,
+     "band": 0,
+     "ftz": 14231,
+     "sign0": 493,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.qk": {
+     "n": 134217728,
+     "band": 0,
+     "ftz": 22823,
+     "sign0": 810,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.pv": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 450506,
+     "sign0": 16810,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.o": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 290554,
+     "sign0": 10220,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.gate": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 275341,
+     "sign0": 9506,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.up": {
+     "n": 11534336,
+     "band": 0,
+     "ftz": 278924,
+     "sign0": 9495,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "L21.down": {
+     "n": 4194304,
+     "band": 0,
+     "ftz": 175194,
+     "sign0": 5977,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    },
+    "lm_head": {
+     "n": 65536000,
+     "band": 0,
+     "ftz": 146720,
+     "sign0": 5039,
+     "sat": 0,
+     "other": 0,
+     "acc_ovf": 0
+    }
+   },
+   "per_window": [
+    {
+     "nll": 7136.779516751092,
+     "ntok": 2047,
+     "nan_tok": 0,
+     "secs": 14.829505681991577,
+     "kl": 3922.4585369381675,
+     "top1": 963
+    }
+   ]
+  }
+ },
+ "bootstrap": {}
+}

@@ -1,0 +1,6 @@
+# name             url                                                   commit
+atlas-torchao      https://github.com/ucb-ee290c/atlas-torchao.git       6400f1258dadc7c14ce623320062adda42cd826f
+atlas-mlir         https://github.com/ucb-bar/atlas-mlir.git             d2d0727a6baa50b61361837b967f56220901e594
+atlas-npu          https://github.com/ucb-bar/atlas-npu.git              eee27e2113e832ea9678500b1f33fb89fc29d569
+model2MLIR         https://github.com/ucb-bar/model2MLIR.git             7859da0b9601d5eeb219a2cc408e41e06551ed16
+Baremetal-IDE      https://github.com/ucb-ee194-tapeout/Baremetal-IDE.git dd12cdf0d3fd8fbf959e103c84faf03db2fd7969

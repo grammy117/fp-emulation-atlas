@@ -1,0 +1,29 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2569.01it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+model TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T | wikitext-2 test: 341469 tokens, using 2 x 128 | GPU free 7.9 GB
+  win 1/2 bf16                   0.2s  nll 2.2182  ppl(so far) 9.191
+  win 1/2 npu-ideal             78.9s  nll 2.2891  ppl(so far) 9.866
+  win 1/2 npu-rtl               78.3s  nll 2.2312  ppl(so far) 9.311
+  win 2/2 bf16                   0.0s  nll 2.6117  ppl(so far) 11.189
+  win 2/2 npu-ideal             78.3s  nll 2.7039  ppl(so far) 12.140
+  win 2/2 npu-rtl               78.3s  nll 2.6546  ppl(so far) 11.506
+
+config                    ppl     dPPL  KL(bf16||x)    top1 nanTok   s/win |       pops     nan      ftz    sat other
+bf16                   11.189   +0.000      0.00000  1.0000      0     0.1 |          0       0        0      0     0
+npu-ideal              12.140   +0.951      0.05670  0.8346      0    78.6 |  143720448       0    12814      0     0
+npu-rtl                11.506   +0.317      0.06063  0.8465      0    78.3 |  143720448       0    12702      0     0
+scales: in=safe w=safe pop=safe/tile k_tile=32 | pop stats count RTL-vs-ideal on the same accumulators, in each config's own run
+
+npu-rtl pop events by matmul kind (summed over layers):
+  q        pops   11534336  nan      0 (0.000%)  ftz    1727  sat     0  other 0
+  k        pops    1441792  nan      0 (0.000%)  ftz     196  sat     0  other 0
+  v        pops    1441792  nan      0 (0.000%)  ftz     168  sat     0  other 0
+  qk       pops   23068672  nan      0 (0.000%)  ftz     407  sat     0  other 0
+  pv       pops   11534336  nan      0 (0.000%)  ftz    1428  sat     0  other 0
+  o        pops   11534336  nan      0 (0.000%)  ftz    1169  sat     0  other 0
+  gate     pops   31719424  nan      0 (0.000%)  ftz    2868  sat     0  other 0
+  up       pops   31719424  nan      0 (0.000%)  ftz    3406  sat     0  other 0
+  down     pops   11534336  nan      0 (0.000%)  ftz    1015  sat     0  other 0
+  lm_head  pops    8192000  nan      0 (0.000%)  ftz     318  sat     0  other 0
+
+wrote results/mvp_s128_w2_safe-tile.json

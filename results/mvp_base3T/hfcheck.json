@@ -1,0 +1,48 @@
+{
+ "args": {
+  "model": "TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T",
+  "seq_len": 128,
+  "n_windows": 2,
+  "split": "test",
+  "configs": "bf16",
+  "in_policy": "safe",
+  "w_policy": "safe",
+  "pop_policy": "mx",
+  "pop_group": "tile",
+  "k_tile": 32,
+  "hf_check": true,
+  "out": "results/hfcheck.json"
+ },
+ "n_windows": 2,
+ "hf_check": {
+  "max_abs_logit_diff": 0.0,
+  "hf_nll": 2.2182116508483887,
+  "emu_nll": 2.2182116508483887,
+  "top1_agree": 1.0
+ },
+ "configs": {
+  "bf16": {
+   "ppl": 11.189009141874251,
+   "delta_ppl": 0.0,
+   "mean_kl": 0.0,
+   "top1_agree": 1.0,
+   "nan_tokens": 0,
+   "ntok": 254,
+   "secs_per_window": 0.08791577816009521,
+   "backend": {
+    "name": "bf16"
+   },
+   "pop_stats_total": {
+    "n": 0,
+    "nan": 0,
+    "ftz": 0,
+    "sign0": 0,
+    "sat": 0,
+    "other": 0,
+    "acc_ovf": 0
+   },
+   "pop_stats_by_kind": {},
+   "pop_stats_by_matmul": {}
+  }
+ }
+}

@@ -1,0 +1,10 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+# upstream clones: pinned in third_party/PINS, fetched by fetch_third_party.sh
+third_party/*
+!third_party/PINS
+# bundles and large run artifacts
+exports/
+*.safetensors
