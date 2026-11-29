@@ -25,6 +25,9 @@ pop480        how often the 480 code appears on an SA output tile: elements of t
               Only defined where the output feeds an FP8 matmul operand (v_proj -> PV, PV -> o_proj in
               Llama; p = s_a + s_w - s_consumer). On the compiled path those outputs pop BF16, so these are
               would-be events with no numerical effect; under the forced-FP8-pop ablation they are live.
+read480       BF16 outputs that came from an FP8 480 instead of the expected max 448: 0x7F / 0xFF codes
+              entering the SA (E4M3Mul reads them as +-480) and the output elements / tiles that used one.
+              Must be 0 on the compiled path (see read480()).
 restore       BF16 outputs whose exact restore acc * 2^(s_a+s_w) leaves the BF16 normal range
               (atlas-mlir restore_bf16 requires a normal result): sub (nonzero -> below 2^-126), ovf.
 """
@@ -82,6 +85,31 @@ def pop480(acc: torch.Tensor, p) -> dict:
     t = pad.reshape(*pad.shape[:-2], pad.shape[-2] // TILE, TILE, pad.shape[-1] // TILE, TILE)
     per_tile = t.amax(dim=(-3, -1))
     return dict(elements=int(hit.sum()), tiles_hit=int(per_tile.sum()), tiles=per_tile.numel())
+
+
+@torch.no_grad()
+def read480(a_codes: torch.Tensor, w_codes: torch.Tensor) -> dict:
+    """BF16 outputs that came from an FP8 480 instead of the expected max (448).
+
+    a_codes [..., M, K], w_codes [..., K, N]: the E4M3 codes entering the SA. E4M3Mul has no NaN check,
+    so a 0x7F / 0xFF operand multiplies as +-480. Counts those operand codes and the output elements
+    (and 32x32 output tiles) whose dot product took at least one of them against a live (normal,
+    nonzero) partner. On the compiled path this must be 0: vpack never emits 0x7F, and atlas-mlir's
+    already-quantized intake refuses reserved codes.
+    """
+    ca, cw = a_codes.to(torch.int32), w_codes.to(torch.int32)
+    ia, iw = (ca & 0x7F) == 0x7F, (cw & 0x7F) == 0x7F
+    out = dict(a_codes480=int(ia.sum()), w_codes480=int(iw.sum()), out_elements=0, out_tiles=0)
+    if out["a_codes480"] == 0 and out["w_codes480"] == 0:
+        return out                                             # no 480 operand: nothing downstream either
+    live_a = (((ca >> 3) & 0xF) != 0).float()                  # E4M3Mul flushes exponent-0 codes
+    live_w = (((cw >> 3) & 0xF) != 0).float()
+    hit = (ia.float() @ live_w + live_a @ iw.float()) > 0      # exact: counts <= K fit in fp32
+    M, N = hit.shape[-2:]
+    pad = torch.nn.functional.pad(hit.to(torch.uint8), (0, (-N) % TILE, 0, (-M) % TILE))
+    t = pad.reshape(*pad.shape[:-2], pad.shape[-2] // TILE, TILE, pad.shape[-1] // TILE, TILE)
+    out.update(out_elements=int(hit.sum()), out_tiles=int(t.amax(dim=(-3, -1)).sum()))
+    return out
 
 
 @torch.no_grad()

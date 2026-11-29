@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "third_party" / "atlas-torchao" / "src"))
 
 import reference.ref_numerics as rn                      # noqa: E402  (atlas-torchao, unmodified)
 from npu_fp8_emu import bf16_to_e4m3                     # noqa: E402
-from sa_counters import pop480, restore_events, sa_work, vpack_events  # noqa: E402
+from sa_counters import pop480, read480, restore_events, sa_work, vpack_events  # noqa: E402
 
 torch.set_num_threads(4)
 fails = []
@@ -55,6 +55,23 @@ acc[0, 0], acc[0, 1], acc[32, 32] = 470.0, 460.0, -470.0
 r = pop480(acc, 0)
 check(r == dict(elements=2, tiles_hit=2, tiles=4), f"pop480 elements/tiles {r}")
 check(pop480(torch.tensor([[940.0]], dtype=torch.bfloat16), -1)["elements"] == 1, "pop480 exponent applied")
+
+# read480: one 0x7F in A row 0 (against a live W column 1 only) and one 0xFF in W column 40
+a = torch.full((40, 32), 0x38, dtype=torch.uint8)          # 1.0 everywhere
+w = torch.zeros(32, 64, dtype=torch.uint8)
+w[:, 1] = 0x38
+a[0, 5] = 0x7F
+w[3, 40] = 0xFF
+r = read480(a, w)
+check(r == dict(a_codes480=1, w_codes480=1, out_elements=1 + 40, out_tiles=1 + 2), f"read480 {r}")
+af = torch.full((40, 32), 0x38, dtype=torch.uint8)
+check(read480(af, w) == dict(a_codes480=0, w_codes480=1, out_elements=40, out_tiles=2), "read480 w only")
+# the emulator's E4M3Mul really reads 0x7F as 480: [480] x [1] -> 480
+from npu_fp8_emu import npu_fp8_matmul                     # noqa: E402
+acc, _ = npu_fp8_matmul(torch.tensor([[0x7F]], dtype=torch.uint8), torch.tensor([[0x38]], dtype=torch.uint8))
+check(float(acc) == 480.0, f"E4M3Mul reads 0x7F as 480 (got {float(acc)})")
+check(read480(rn.e4m3_vpack(x, 0).reshape(256, 256), rn.e4m3_vpack(x, 0).reshape(256, 256))["a_codes480"] == 0,
+      "vpack never emits 0x7F (all BF16 at s=0)")
 
 check(sa_work(2048, 2048, 2048) == dict(calls=1, macs=2048 ** 3, out_tiles=64 * 64, k_passes=64 ** 3), "sa_work square")
 check(sa_work(33, 1, 33, groups=2)["k_passes"] == 2 * 2 * 1 * 2, "sa_work padding and groups")
